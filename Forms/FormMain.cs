@@ -49,6 +49,7 @@ public class FormMain : Form
         {
             Tambah("Form Processing", () => new FormProcessing());
             Tambah("Form Stok", () => new FormStok());
+            Tambah("Print Volume Report", () => new FormPrintVolume());
         }
         if (Sesi.Ada(RoleNama.Kasir))
         {
