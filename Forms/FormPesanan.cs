@@ -210,10 +210,11 @@ public class FormPesanan : HalamanForm
             return;
         }
 
+        bool pindahNota = idNota != id.Value;
         idNota = id.Value;
-        idDetailEdit = null;
         noNota = UI.TeksTerpilih(gNota, "no_nota");
         statusNota = UI.TeksTerpilih(gNota, "status_pesanan");
+        if (pindahNota || statusNota != "Menunggu") idDetailEdit = null;
         boxDetail.Text = "Detail: " + noNota + " - " + UI.TeksTerpilih(gNota, "nama_pelanggan") + "  [" + statusNota + "]";
 
         try
@@ -233,6 +234,18 @@ public class FormPesanan : HalamanForm
             UI.Kol(gDetail, "total_lembar", "Total Lembar", 60, false, "N0", true);
             UI.Kol(gDetail, "harga_satuan", "Harga Satuan (Rp)", 80, true);
             UI.Kol(gDetail, "subtotal", "Subtotal (Rp)", 90, true);
+            if (idDetailEdit != null)
+            {
+                bool ketemu = false;
+                foreach (DataGridViewRow r in gDetail.Rows)
+                    if (UI.Int(r.Cells["id_detail"].Value) == idDetailEdit.Value)
+                    {
+                        gDetail.CurrentCell = r.Cells["nama_file"];
+                        ketemu = true;
+                        break;
+                    }
+                if (!ketemu) idDetailEdit = null;
+            }
         }
         catch (Exception ex) { UI.Error(ex); }
         AturTombol();
