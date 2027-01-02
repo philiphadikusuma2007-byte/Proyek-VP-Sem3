@@ -54,6 +54,7 @@ public class FormMain : Form
         if (Sesi.Ada(RoleNama.Kasir))
         {
             Tambah("Form Pembayaran", () => new FormPembayaran());
+            Tambah("Sales Report", () => new FormSalesReport());
         }
 
         var keluar = MenuTombol("Logout");
